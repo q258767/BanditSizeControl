@@ -5,30 +5,32 @@
 		<string id="bsc_group_dynamic" text="Dynamic Scaling"/>
 		<string id="bsc_group_general" text="General"/>
 		<string id="bsc_multiplier" text="Base Bandit Size Multiplier (Integer)"/>
-		<string id="bsc_multiplier_hint" text="Integer. ONLY used when Dynamic Scaling is OFF - while Dynamic Scaling is enabled this value is ignored (the two modes never apply at the same time). Suggested range 1-10. 1 = vanilla size."/>
+		<string id="bsc_multiplier_hint" text="Only used when Dynamic Scaling is off. Suggested 1-10 (1 = vanilla size)."/>
 		<string id="bsc_dyn_enable" text="Enable Dynamic Scaling"/>
-		<string id="bsc_dyn_enable_hint" text="When enabled, dynamic scaling takes priority and the base multiplier above is completely ignored (the two modes are mutually exclusive). The multiplier is 1 + (renown or party size) x (coefficient %). Disabling this toggle disables the settings below."/>
+		<string id="bsc_dyn_enable_hint" text="Scale the multiplier with your clan renown or party size (base multiplier is ignored). Off disables the settings below."/>
 		<string id="bsc_dyn_mode" text="Scaling Based On"/>
-		<string id="bsc_dyn_mode_hint" text="Which metric drives the multiplier. Off uses the base multiplier."/>
+		<string id="bsc_dyn_mode_hint" text="Which metric drives the multiplier; Off uses the base multiplier."/>
 		<string id="bsc_dyn_mode_none" text="Off"/>
 		<string id="bsc_dyn_mode_renown" text="Clan Renown"/>
 		<string id="bsc_dyn_mode_size" text="Party Size"/>
-		<string id="bsc_dyn_renown_coeff" text="Renown Growth Coefficient (Float, % per renown)"/>
-		<string id="bsc_dyn_renown_coeff_hint" text="Float, use a decimal point (e.g. 1.5). Each point of renown adds this percent to the multiplier. Default 1 (1%), i.e. 100 renown adds +100% (2x)."/>
-		<string id="bsc_dyn_size_coeff" text="Party Size Growth Coefficient (Float, % per soldier)"/>
-		<string id="bsc_dyn_size_coeff_hint" text="Float, use a decimal point (e.g. 0.5). Each soldier adds this percent to the multiplier. Default 2 (2%), i.e. 100 soldiers adds +200% (3x)."/>
+		<string id="bsc_dyn_renown_coeff" text="Renown Coefficient (Float)"/>
+		<string id="bsc_dyn_renown_coeff_hint" text="Percent added per point of renown. Default 1%."/>
+		<string id="bsc_dyn_size_coeff" text="Party Size Coefficient (Float)"/>
+		<string id="bsc_dyn_size_coeff_hint" text="Percent added per soldier. Default 2%."/>
 		<string id="bsc_max_size" text="Max Bandit Party Size (Float)"/>
-		<string id="bsc_max_size_hint" text="Float. The FINAL bandit party size (number of soldiers, after the multiplier is applied) is capped at this value in BOTH base and dynamic mode. 0 = unlimited. Default 1000."/>
+		<string id="bsc_max_size_hint" text="Cap the final bandit party size; the multiplier is reduced so it never exceeds this. 0 = unlimited."/>
+		<string id="bsc_dyn_use_limits" text="Use Minimum/Maximum Multiplier"/>
+		<string id="bsc_dyn_use_limits_hint" text="Clamp the multiplier to the minimum/maximum below."/>
+		<string id="bsc_dyn_min" text="Minimum Multiplier (Float)"/>
+		<string id="bsc_dyn_min_hint" text="Lower clamp (only while the toggle above is on)."/>
+		<string id="bsc_dyn_max" text="Maximum Multiplier (Float)"/>
+		<string id="bsc_dyn_max_hint" text="Upper clamp (only while the toggle above is on)."/>
+		<string id="bsc_debug" text="Debug Output"/>
+		<string id="bsc_debug_hint" text="Show spawned bandit size and multiplier in the info feed."/>
+		<string id="bsc_unknown_party" text="Unknown party"/>
+		<string id="bsc_debug_msg" text="{PARTY}: {BEFORE} -> {AFTER} (multiplier {MULT})"/>
+		<string id="bsc_dyn_detail" text=" (1 + {MODE}: {VALUE} x {COEFF}% -> {MULT})"/>
 		<string id="bsc_cap_msg" text=" (exceeded cap, multiplier limited to {CAP})"/>
 		<string id="bsc_limits_msg" text=" (clamped by min/max {MIN}-{MAX} to {MULT})"/>
-		<string id="bsc_dyn_min" text="Minimum Multiplier (Float)"/>
-		<string id="bsc_dyn_min_hint" text="Float. The effective multiplier never goes below this value (only while the clamp toggle above is on)."/>
-		<string id="bsc_dyn_max" text="Maximum Multiplier (Float)"/>
-		<string id="bsc_dyn_max_hint" text="Float. The effective multiplier never exceeds this value (only while the clamp toggle above is on)."/>
-		<string id="bsc_debug" text="Debug Output"/>
-		<string id="bsc_debug_hint" text="When enabled, each time a new bandit party spawns, print its name, actual size and applied multiplier in the bottom-left info feed (e.g. &quot;Looters party size changed from 10 to 30 (multiplier 3)&quot;) to verify the multiplier works."/>
-		<string id="bsc_unknown_party" text="Unknown party"/>
-		<string id="bsc_debug_msg" text="{PARTY} size changed from {BEFORE} to {AFTER} (multiplier {MULT})"/>
-		<string id="bsc_dyn_detail" text=" (1 + {MODE}: {VALUE} x {COEFF}% -> multiplier {MULT})"/>
 	</strings>
 </base>
