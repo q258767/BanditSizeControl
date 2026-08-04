@@ -4,36 +4,46 @@
 		<tag language="Chinese" />
 	</tags>
 	<strings>
-		<string id="bsc_group" text="野怪规模"/>
+		<string id="bsc_group" text="直接调整"/>
 		<string id="bsc_group_dynamic" text="动态调整"/>
 		<string id="bsc_group_general" text="通用"/>
-		<string id="bsc_multiplier" text="野怪基础规模倍率（整数型）"/>
-		<string id="bsc_multiplier_hint" text="仅在动态调整关闭时生效。建议 1-10（1 = 原版规模）。"/>
+		<string id="bsc_direct_enable" text="启用直接调整"/>
+		<string id="bsc_direct_enable_hint" text="开启后，下方固定倍率将作用于野怪规模。默认：关闭。"/>
+		<string id="bsc_multiplier" text="固定倍率（浮点型）"/>
+		<string id="bsc_multiplier_hint" text="固定倍率，例如 2 表示翻倍、0.5 表示减半。默认 1.0。"/>
 		<string id="bsc_dyn_enable" text="启用动态调整"/>
-		<string id="bsc_dyn_enable_hint" text="倍率随家族声望/部队规模动态计算，基础倍率不生效。关闭将禁用下方设置。"/>
+		<string id="bsc_dyn_enable_hint" text="倍率随家族声望/部队规模动态计算，固定倍率不生效。关闭将禁用下方设置。默认：关闭。"/>
 		<string id="bsc_dyn_mode" text="调整依据"/>
-		<string id="bsc_dyn_mode_hint" text="选择驱动倍率的指标，关闭则用基础倍率。"/>
+		<string id="bsc_dyn_mode_hint" text="选择驱动倍率的指标，关闭则用固定倍率。默认：家族声望。"/>
 		<string id="bsc_dyn_mode_none" text="关闭"/>
 		<string id="bsc_dyn_mode_renown" text="家族声望"/>
 		<string id="bsc_dyn_mode_size" text="部队规模"/>
 		<string id="bsc_dyn_renown_coeff" text="声望成长系数（浮点型）"/>
-		<string id="bsc_dyn_renown_coeff_hint" text="每 1 点声望为倍率增加的百分比，默认 1%。"/>
+		<string id="bsc_dyn_renown_coeff_hint" text="每 1 点声望为倍率增加的百分比。默认 1%。"/>
 		<string id="bsc_dyn_size_coeff" text="部队规模成长系数（浮点型）"/>
-		<string id="bsc_dyn_size_coeff_hint" text="每 1 名士兵为倍率增加的百分比，默认 2%。"/>
-		<string id="bsc_max_size" text="野怪队伍规模上限（浮点型）"/>
-		<string id="bsc_max_size_hint" text="最终野怪队伍人数上限，超出时自动降低倍率避免溢出。0 = 不限制。"/>
+		<string id="bsc_dyn_size_coeff_hint" text="每 1 名士兵为倍率增加的百分比。默认 2%。"/>
+		<string id="bsc_max_size" text="野怪队伍规模上限（整数）"/>
+		<string id="bsc_max_size_hint" text="最终野怪队伍人数上限，超出时自动降低倍率避免溢出。0 = 不限制。默认 0。"/>
 		<string id="bsc_dyn_use_limits" text="使用最小/最大倍率"/>
-		<string id="bsc_dyn_use_limits_hint" text="将倍率限制在下方最小/最大值之间。"/>
+		<string id="bsc_dyn_use_limits_hint" text="将倍率限制在下方最小/最大值之间。默认：关闭。"/>
 		<string id="bsc_dyn_min" text="最小倍率（浮点型）"/>
-		<string id="bsc_dyn_min_hint" text="倍率下限（开启上方开关时生效）。"/>
+		<string id="bsc_dyn_min_hint" text="倍率下限（开启上方开关时生效）。默认 1.0。"/>
 		<string id="bsc_dyn_max" text="最大倍率（浮点型）"/>
-		<string id="bsc_dyn_max_hint" text="倍率上限（开启上方开关时生效）。"/>
+		<string id="bsc_dyn_max_hint" text="倍率上限（开启上方开关时生效）。默认 10.0。"/>
 		<string id="bsc_debug" text="调试输出"/>
-		<string id="bsc_debug_hint" text="野怪生成时在信息栏输出规模与倍率变化。"/>
+		<string id="bsc_debug_hint" text="野怪生成时在信息栏输出规模与倍率变化。默认：关闭。"/>
 		<string id="bsc_unknown_party" text="未知队伍"/>
 		<string id="bsc_debug_msg" text="「{PARTY}」规模 {BEFORE} → {AFTER}（倍率 {MULT}）"/>
 		<string id="bsc_dyn_detail" text="（1 + {MODE}：{VALUE} × {COEFF}% → {MULT}）"/>
 		<string id="bsc_cap_msg" text="（超出上限，倍率已限制到 {CAP}）"/>
 		<string id="bsc_limits_msg" text="（受最小/最大倍率限制，钳制到 {MULT}）"/>
+		<string id="bsc_enc_adjust" text="调整这队野怪的规模倍率..."/>
+		<string id="bsc_enc_adjust_enable" text="启用遭遇规模调整"/>
+		<string id="bsc_enc_adjust_enable_hint" text="在遭遇野怪的对话框中添加一个选项，可手动调整当前这队野怪的规模倍率。默认：开启。"/>
+		<string id="bsc_enc_title" text="调整野怪队伍规模"/>
+		<string id="bsc_enc_text" text="请输入一个倍率以调整这队野怪的规模。当前倍率：{MULT}。"/>
+		<string id="bsc_confirm" text="确认"/>
+		<string id="bsc_cancel" text="取消"/>
+		<string id="bsc_enc_msg" text="「{PARTY}」规模 {BEFORE} → {AFTER}（倍率 {MULT}）"/>
 	</strings>
 </base>

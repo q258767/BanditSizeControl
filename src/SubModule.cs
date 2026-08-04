@@ -1,7 +1,10 @@
 using System;
+using System.Collections.Generic;
 using HarmonyLib;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
+using TaleWorlds.CampaignSystem.Roster;
+using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
 using TaleWorlds.MountAndBlade;
@@ -40,6 +43,90 @@ namespace BanditSizeControl
             catch (Exception ex)
             {
                 FileLog.Log("BanditSizeControl: Harmony patch failed. " + ex);
+            }
+        }
+
+        protected override void OnGameStart(Game game, IGameStarter starterObject)
+        {
+            base.OnGameStart(game, starterObject);
+            try
+            {
+                if (starterObject is CampaignGameStarter campaignGameStarter)
+                {
+                    campaignGameStarter.AddBehavior(new EncounterAdjustBehavior());
+                }
+            }
+            catch (Exception ex)
+            {
+                FileLog.Log("BanditSizeControl: failed to add encounter adjust behavior. " + ex);
+            }
+        }
+
+        /// <summary>
+        /// Scales the given party's member roster so its total size is multiplied by the factor.
+        /// Applied to the party currently being encountered (not at spawn time).
+        /// </summary>
+        public static void ScalePartyRoster(MobileParty party, float multiplier)
+        {
+            try
+            {
+                if (party == null || party.MemberRoster == null)
+                {
+                    return;
+                }
+
+                float finalMultiplier = multiplier;
+                MCMSettings settings = MCMSettings.Instance;
+                float limit = settings != null ? settings.MaxPartySizeLimit : 0f;
+                if (limit > 0f)
+                {
+                    int current = party.MemberRoster.TotalManCount;
+                    if (current * finalMultiplier > limit)
+                    {
+                        finalMultiplier = limit / Math.Max(1, current);
+                    }
+                }
+
+                TroopRoster roster = party.MemberRoster;
+
+                List<TroopRosterElement> elements = new List<TroopRosterElement>();
+                for (int i = 0; i < roster.Count; i++)
+                {
+                    TroopRosterElement element = roster.GetElementCopyAtIndex(i);
+                    if (element.Character == null)
+                    {
+                        continue;
+                    }
+                    elements.Add(element);
+                }
+
+                roster.Clear();
+
+                foreach (TroopRosterElement element in elements)
+                {
+                    CharacterObject character = element.Character;
+                    if (character.IsHero)
+                    {
+                        roster.AddToCounts(character, 1, false, 0, element.Xp, true, -1);
+                        continue;
+                    }
+
+                    int healthy = element.Number - element.WoundedNumber;
+                    int wounded = element.WoundedNumber;
+                    int newHealthy = (int)Math.Round(healthy * finalMultiplier);
+                    int newWounded = (int)Math.Round(wounded * finalMultiplier);
+                    if (newHealthy + newWounded <= 0)
+                    {
+                        continue;
+                    }
+                    roster.AddToCounts(character, newHealthy, false, newWounded, element.Xp, true, -1);
+                }
+
+                roster.RemoveZeroCounts();
+                LastMultiplier = (float)Math.Round(finalMultiplier, 2);
+            }
+            catch
+            {
             }
         }
 
@@ -92,9 +179,13 @@ namespace BanditSizeControl
                             mult = 0.1f;
                         }
                     }
+                    else if (settings.EnableDirectAdjust)
+                    {
+                        mult = Math.Max(0.1f, settings.FixedMultiplier);
+                    }
                     else
                     {
-                        mult = Math.Max(1f, settings.BanditSizeMultiplier);
+                        mult = 1f;
                     }
                 }
             }

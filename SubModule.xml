@@ -1,8 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Module>
 	<Name value="BanditSizeControl"/>
 	<Id value="BanditSizeControl"/>
-	<Version value="v1.0.0"/>
+	<Version value="v1.1.0"/>
 	<DefaultModule value="false"/>
 	<SingleplayerModule value="true"/>
 	<MultiplayerModule value="false"/>
