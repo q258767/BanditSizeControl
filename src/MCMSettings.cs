@@ -93,10 +93,18 @@ namespace BanditSizeControl
 
         public float DynamicMaxMultiplier => _dynamicMaxMultiplier;
 
+        [SettingPropertyBool("{=bsc_conv_enable}Enable Conversation Adjust", RequireRestart = false, HintText = "{=bsc_conv_enable_hint}Add an option in the encounter dialog to manually scale the current party's size. Default: on.", Order = 0, IsToggle = true)]
+        [SettingPropertyGroup("{=bsc_group_conv}Conversation Adjust", GroupOrder = 3)]
+        public bool EnableConversationAdjust { get; set; } = true;
+
+        [SettingPropertyBool("{=bsc_allow_all}Allow Adjust All Parties (Not Recommended)", RequireRestart = false, HintText = "{=bsc_allow_all_hint}When enabled, the size adjust option appears for every party encounter (lords, caravans, etc.) instead of only bandits. Default: off.", Order = 1)]
+        [SettingPropertyGroup("{=bsc_group_conv}Conversation Adjust", GroupOrder = 3)]
+        public bool AllowAdjustAllParties { get; set; } = false;
+
         private int _maxPartySizeLimit = 0;
 
         [SettingPropertyText("{=bsc_max_size}Max Bandit Party Size (Integer)", RequireRestart = false, HintText = "{=bsc_max_size_hint}Cap the final bandit party size (after the multiplier); the multiplier is reduced so it never exceeds this. 0 = unlimited. Default 0.", Order = 0)]
-        [SettingPropertyGroup("{=bsc_group_general}General", GroupOrder = 3)]
+        [SettingPropertyGroup("{=bsc_group_general}General", GroupOrder = 4)]
         public string MaxPartySizeLimitSetting
         {
             get { return _maxPartySizeLimit.ToString(CultureInfo.InvariantCulture); }
@@ -106,11 +114,7 @@ namespace BanditSizeControl
         public int MaxPartySizeLimit => _maxPartySizeLimit;
 
         [SettingPropertyBool("{=bsc_debug}Debug Output", RequireRestart = false, HintText = "{=bsc_debug_hint}Show spawned bandit size and multiplier in the info feed. Default: off.", Order = 1)]
-        [SettingPropertyGroup("{=bsc_group_general}General", GroupOrder = 3)]
+        [SettingPropertyGroup("{=bsc_group_general}General", GroupOrder = 4)]
         public bool DebugOutput { get; set; } = false;
-
-        [SettingPropertyBool("{=bsc_enc_adjust_enable}Enable Encounter Size Adjust", RequireRestart = false, HintText = "{=bsc_enc_adjust_enable_hint}Add an option in the bandit encounter dialog to manually scale the current party's size. Default: on.", Order = 2)]
-        [SettingPropertyGroup("{=bsc_group_general}General", GroupOrder = 3)]
-        public bool EnableEncounterAdjust { get; set; } = true;
     }
 }

@@ -6,6 +6,7 @@
 	<strings>
 		<string id="bsc_group" text="直接调整"/>
 		<string id="bsc_group_dynamic" text="动态调整"/>
+		<string id="bsc_group_conv" text="对话调整"/>
 		<string id="bsc_group_general" text="通用"/>
 		<string id="bsc_direct_enable" text="启用直接调整"/>
 		<string id="bsc_direct_enable_hint" text="开启后，下方固定倍率将作用于野怪规模。默认：关闭。"/>
@@ -37,11 +38,13 @@
 		<string id="bsc_dyn_detail" text="（1 + {MODE}：{VALUE} × {COEFF}% → {MULT}）"/>
 		<string id="bsc_cap_msg" text="（超出上限，倍率已限制到 {CAP}）"/>
 		<string id="bsc_limits_msg" text="（受最小/最大倍率限制，钳制到 {MULT}）"/>
-		<string id="bsc_enc_adjust" text="调整这队野怪的规模倍率..."/>
-		<string id="bsc_enc_adjust_enable" text="启用遭遇规模调整"/>
-		<string id="bsc_enc_adjust_enable_hint" text="在遭遇野怪的对话框中添加一个选项，可手动调整当前这队野怪的规模倍率。默认：开启。"/>
-		<string id="bsc_enc_title" text="调整野怪队伍规模"/>
-		<string id="bsc_enc_text" text="请输入一个倍率以调整这队野怪的规模。当前倍率：{MULT}。"/>
+		<string id="bsc_enc_adjust" text="调整这队部队的规模倍率..."/>
+		<string id="bsc_conv_enable" text="启用对话调整"/>
+		<string id="bsc_conv_enable_hint" text="在遭遇对话框中添加一个选项，可手动调整当前这队部队的规模倍率。默认：开启。"/>
+		<string id="bsc_allow_all" text="可调整所有部队规模（不推荐）"/>
+		<string id="bsc_allow_all_hint" text="开启后，所有遭遇（领主、商队等）的对话框都会出现规模调整选项，而不仅限于野怪。默认：关闭。"/>
+		<string id="bsc_enc_title" text="调整部队规模"/>
+		<string id="bsc_enc_text" text="请输入一个倍率以调整这队部队的规模。当前倍率：{MULT}。"/>
 		<string id="bsc_confirm" text="确认"/>
 		<string id="bsc_cancel" text="取消"/>
 		<string id="bsc_enc_msg" text="「{PARTY}」规模 {BEFORE} → {AFTER}（倍率 {MULT}）"/>

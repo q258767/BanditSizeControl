@@ -3,6 +3,7 @@
 	<strings>
 		<string id="bsc_group" text="Direct Adjust"/>
 		<string id="bsc_group_dynamic" text="Dynamic Scaling"/>
+		<string id="bsc_group_conv" text="Conversation Adjust"/>
 		<string id="bsc_group_general" text="General"/>
 		<string id="bsc_direct_enable" text="Enable Direct Adjust"/>
 		<string id="bsc_direct_enable_hint" text="When enabled, the fixed multiplier below is applied to bandit size. Default: off."/>
@@ -34,9 +35,11 @@
 		<string id="bsc_dyn_detail" text=" (1 + {MODE}: {VALUE} x {COEFF}% -> {MULT})"/>
 		<string id="bsc_cap_msg" text=" (exceeded cap, multiplier limited to {CAP})"/>
 		<string id="bsc_limits_msg" text=" (clamped by min/max {MIN}-{MAX} to {MULT})"/>
-		<string id="bsc_enc_adjust" text="Adjust this bandit party's size..."/>
-		<string id="bsc_enc_adjust_enable" text="Enable Encounter Size Adjust"/>
-		<string id="bsc_enc_adjust_enable_hint" text="Add an option in the bandit encounter dialog to manually scale the current party's size. Default: on."/>
+		<string id="bsc_enc_adjust" text="Adjust this party's size..."/>
+		<string id="bsc_conv_enable" text="Enable Conversation Adjust"/>
+		<string id="bsc_conv_enable_hint" text="Add an option in the encounter dialog to manually scale the current party's size. Default: on."/>
+		<string id="bsc_allow_all" text="Allow Adjust All Parties (Not Recommended)"/>
+		<string id="bsc_allow_all_hint" text="When enabled, the size adjust option appears for every party encounter (lords, caravans, etc.) instead of only bandits. Default: off."/>
 		<string id="bsc_enc_title" text="Adjust Bandit Party Size"/>
 		<string id="bsc_enc_text" text="Enter a multiplier to scale this party's size. Current multiplier: {MULT}."/>
 		<string id="bsc_confirm" text="Confirm"/>

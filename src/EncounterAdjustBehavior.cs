@@ -42,7 +42,7 @@ namespace BanditSizeControl
             try
             {
                 MCMSettings settings = MCMSettings.Instance;
-                if (settings == null || !settings.EnableEncounterAdjust)
+                if (settings == null || !settings.EnableConversationAdjust)
                 {
                     return false;
                 }
@@ -51,7 +51,15 @@ namespace BanditSizeControl
                     return false;
                 }
                 MobileParty party = PlayerEncounter.EncounteredMobileParty;
-                return party != null && party.IsBandit && !party.IsMainParty;
+                if (party == null || party.IsMainParty)
+                {
+                    return false;
+                }
+                if (!settings.AllowAdjustAllParties && !party.IsBandit)
+                {
+                    return false;
+                }
+                return true;
             }
             catch
             {
