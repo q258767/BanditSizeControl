@@ -72,16 +72,22 @@ namespace BanditSizeControl
             try
             {
                 MobileParty party = PlayerEncounter.EncounteredMobileParty;
-                if (party == null || !party.IsBandit)
+                if (party == null || party.IsMainParty)
+                {
+                    return;
+                }
+                MCMSettings settings = MCMSettings.Instance;
+                if (settings == null || !settings.EnableConversationAdjust)
+                {
+                    return;
+                }
+                if (!settings.AllowAdjustAllParties && !party.IsBandit)
                 {
                     return;
                 }
 
-                float currentMult = SubModule.LastMultiplier > 0f ? SubModule.LastMultiplier : 1f;
-
-                TextObject title = new TextObject("{=bsc_enc_title}Adjust Bandit Party Size");
-                TextObject text = new TextObject("{=bsc_enc_text}Enter a multiplier to scale this party's size. Current multiplier: {MULT}.");
-                text.SetTextVariable("MULT", currentMult.ToString("0.##", CultureInfo.InvariantCulture));
+                TextObject title = new TextObject("{=bsc_enc_title}Adjust Party Size");
+                TextObject text = new TextObject("{=bsc_enc_text}Enter a multiplier to apply to this party's size. This takes effect immediately and is applied to the current size.");
                 TextObject confirmText = new TextObject("{=bsc_confirm}Confirm");
                 TextObject cancelText = new TextObject("{=bsc_cancel}Cancel");
 
@@ -98,7 +104,7 @@ namespace BanditSizeControl
                         false,
                         null,
                         null,
-                        currentMult.ToString("0.##", CultureInfo.InvariantCulture)));
+                        "1"));
             }
             catch
             {

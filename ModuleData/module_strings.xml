@@ -40,8 +40,8 @@
 		<string id="bsc_conv_enable_hint" text="Add an option in the encounter dialog to manually scale the current party's size. Default: on."/>
 		<string id="bsc_allow_all" text="Allow Adjust All Parties (Not Recommended)"/>
 		<string id="bsc_allow_all_hint" text="When enabled, the size adjust option appears for every party encounter (lords, caravans, etc.) instead of only bandits. Default: off."/>
-		<string id="bsc_enc_title" text="Adjust Bandit Party Size"/>
-		<string id="bsc_enc_text" text="Enter a multiplier to scale this party's size. Current multiplier: {MULT}."/>
+		<string id="bsc_enc_title" text="Adjust Party Size"/>
+		<string id="bsc_enc_text" text="Enter a multiplier to apply to this party's size. This takes effect immediately and is applied to the current size."/>
 		<string id="bsc_confirm" text="Confirm"/>
 		<string id="bsc_cancel" text="Cancel"/>
 		<string id="bsc_enc_msg" text="{PARTY}: {BEFORE} -> {AFTER} (multiplier {MULT})"/>

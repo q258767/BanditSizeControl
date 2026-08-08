@@ -44,7 +44,7 @@
 		<string id="bsc_allow_all" text="可调整所有部队规模（不推荐）"/>
 		<string id="bsc_allow_all_hint" text="开启后，所有遭遇（领主、商队等）的对话框都会出现规模调整选项，而不仅限于野怪。默认：关闭。"/>
 		<string id="bsc_enc_title" text="调整部队规模"/>
-		<string id="bsc_enc_text" text="请输入一个倍率以调整这队部队的规模。当前倍率：{MULT}。"/>
+		<string id="bsc_enc_text" text="请输入一个倍率，直接应用于这队部队的当前规模，立即生效。"/>
 		<string id="bsc_confirm" text="确认"/>
 		<string id="bsc_cancel" text="取消"/>
 		<string id="bsc_enc_msg" text="「{PARTY}」规模 {BEFORE} → {AFTER}（倍率 {MULT}）"/>
