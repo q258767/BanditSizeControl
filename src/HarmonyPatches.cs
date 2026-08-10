@@ -14,7 +14,7 @@ namespace BanditSizeControl
 {
     internal static class HarmonyPatches
     {
-        internal static IEnumerable<CodeInstruction> FillPartyStacksTranspiler(IEnumerable<CodeInstruction> instructions)
+        internal static IEnumerable<CodeInstruction> InitializeRosterTranspiler(IEnumerable<CodeInstruction> instructions)
         {
             List<CodeInstruction> list = instructions.ToList();
             int inserted = 0;
@@ -36,13 +36,14 @@ namespace BanditSizeControl
             }
             if (inserted == 0)
             {
-                throw new Exception("BanditSizeControl: failed to locate MBRandom.RoundRandomized calls in MobileParty.FillPartyStacks. Patch skipped.");
+                throw new Exception("BanditSizeControl: failed to locate MBRandom.RoundRandomized calls in PartySizeLimitModel.FindAppropriateInitialRosterForMobileParty. Patch skipped.");
             }
             return list;
         }
 
-        internal static void FillPartyStacksPrefix(MobileParty __instance, PartyTemplateObject pt)
+        internal static void InitializeRosterPrefix(MobileParty party, PartyTemplateObject partyTemplate)
         {
+            SubModule.CurrentParty = party;
             SubModule.CapMultiplier = 0f;
             try
             {
@@ -52,12 +53,12 @@ namespace BanditSizeControl
                 {
                     limit = settings.MaxPartySizeLimit;
                 }
-                if (limit <= 0f || pt == null)
+                if (limit <= 0f || partyTemplate == null)
                 {
                     return;
                 }
                 float maxOriginal = 0f;
-                foreach (PartyTemplateStack st in pt.Stacks)
+                foreach (PartyTemplateStack st in partyTemplate.Stacks)
                 {
                     if (st.Character == null || st.MaxValue <= 0)
                     {
@@ -75,22 +76,23 @@ namespace BanditSizeControl
             }
         }
 
-        internal static void FillPartyStacksPostfix(MobileParty __instance)
+        internal static void InitializeRosterPostfix(MobileParty party)
         {
             try
             {
+                SubModule.CurrentParty = null;
                 if (!IsDebugEnabled())
                 {
                     return;
                 }
-                if (__instance == null || !__instance.IsBandit)
+                if (party == null || !party.IsBandit)
                 {
                     return;
                 }
-                int after = (__instance.MemberRoster != null) ? __instance.MemberRoster.TotalManCount : 0;
+                int after = (party.MemberRoster != null) ? party.MemberRoster.TotalManCount : 0;
                 float mult = SubModule.LastMultiplier;
                 int before = (mult > 0f) ? (int)Math.Round((float)after / mult) : after;
-                string name = (__instance.Name != null) ? __instance.Name.ToString() : new TextObject("{=bsc_unknown_party}Unknown party").ToString();
+                string name = (party.Name != null) ? party.Name.ToString() : new TextObject("{=bsc_unknown_party}Unknown party").ToString();
                 TextObject msg = new TextObject("{=bsc_debug_msg}{PARTY} size changed from {BEFORE} to {AFTER} (multiplier {MULT})");
                 msg.SetTextVariable("PARTY", name);
                 msg.SetTextVariable("BEFORE", before);

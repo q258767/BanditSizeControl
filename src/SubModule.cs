@@ -23,6 +23,8 @@ namespace BanditSizeControl
 
         public static float CapMultiplier = 0f;
 
+        public static MobileParty CurrentParty = null;
+
         protected override void OnBeforeInitialModuleScreenSetAsRoot()
         {
             base.OnBeforeInitialModuleScreenSetAsRoot();
@@ -35,10 +37,10 @@ namespace BanditSizeControl
             {
                 Harmony harmony = new Harmony("BanditSizeControl");
                 harmony.Patch(
-                    AccessTools.Method(typeof(MobileParty), "FillPartyStacks", new[] { typeof(TaleWorlds.CampaignSystem.Party.PartyTemplateObject), typeof(int) }),
-                    prefix: new HarmonyMethod(typeof(HarmonyPatches), nameof(HarmonyPatches.FillPartyStacksPrefix)),
-                    postfix: new HarmonyMethod(typeof(HarmonyPatches), nameof(HarmonyPatches.FillPartyStacksPostfix)),
-                    transpiler: new HarmonyMethod(typeof(HarmonyPatches), nameof(HarmonyPatches.FillPartyStacksTranspiler)));
+                    AccessTools.Method(typeof(TaleWorlds.CampaignSystem.GameComponents.DefaultPartySizeLimitModel), "FindAppropriateInitialRosterForMobileParty", new[] { typeof(MobileParty), typeof(TaleWorlds.CampaignSystem.Party.PartyTemplateObject) }),
+                    prefix: new HarmonyMethod(typeof(HarmonyPatches), nameof(HarmonyPatches.InitializeRosterPrefix)),
+                    postfix: new HarmonyMethod(typeof(HarmonyPatches), nameof(HarmonyPatches.InitializeRosterPostfix)),
+                    transpiler: new HarmonyMethod(typeof(HarmonyPatches), nameof(HarmonyPatches.InitializeRosterTranspiler)));
             }
             catch (Exception ex)
             {
@@ -141,6 +143,10 @@ namespace BanditSizeControl
             LastLimitDescription = null;
             try
             {
+                if (CurrentParty == null || !CurrentParty.IsBandit)
+                {
+                    return (float)Math.Round(mult, 2);
+                }
                 MCMSettings settings = MCMSettings.Instance;
                 if (settings != null)
                 {
